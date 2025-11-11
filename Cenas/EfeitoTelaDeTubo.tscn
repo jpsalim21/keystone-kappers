@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgyrqulrbc7li"]
+
+[ext_resource type="Shader" uid="uid://bhtnwophigxh" path="res://Shader/TelaDeTubo.gdshader" id="1_pv513"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h23t"]
+shader = ExtResource("1_pv513")
+shader_parameter/crt_brightness = 1.0
+shader_parameter/crt_ghost = 1.50000007125
+shader_parameter/crt_grid = 0.4
+shader_parameter/crt_curve = 0.0400000019
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 5
+
+[node name="Panel" type="Panel" parent="."]
+material = SubResource("ShaderMaterial_2h23t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

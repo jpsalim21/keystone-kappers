@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://b4sevnv8uu2ne"]
+
+[ext_resource type="Script" uid="uid://cxef6yt6i5v3c" path="res://Scripts/BulletScript.gd" id="1_e5xkf"]
+[ext_resource type="Texture2D" uid="uid://be674bm5e1dja" path="res://Sprites/Fireball.png" id="2_e5xkf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exnds"]
+atlas = ExtResource("2_e5xkf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snmhv"]
+atlas = ExtResource("2_e5xkf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc3ey"]
+atlas = ExtResource("2_e5xkf")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kkq61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exnds")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snmhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc3ey")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioecp"]
+size = Vector2(16, 16)
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_e5xkf")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+sprite_frames = SubResource("SpriteFrames_kkq61")
+autoplay = "default"
+frame_progress = 0.6019607
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_ioecp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

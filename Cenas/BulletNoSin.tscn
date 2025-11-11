@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3tejffff7rk1"]
+
+[ext_resource type="PackedScene" uid="uid://b4sevnv8uu2ne" path="res://Cenas/bullet.tscn" id="1_nup0b"]
+
+[node name="Bullet" instance=ExtResource("1_nup0b")]
+sinAmp = 0.0
+sinFreq = 0.0
+offset = 25.0
